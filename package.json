@@ -1,0 +1,17 @@
+{
+  "name": "todo-app-validation",
+  "version": "1.0.0",
+  "description": "Практична робота 6: валідація даних через Joi, AJAX-форма та сповіщення Notyf",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "Сліж Владислав",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.3.0",
+    "joi": "^18.3.2",
+    "pug": "^3.0.4"
+  }
+}
