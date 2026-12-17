@@ -1,0 +1,35 @@
+//- tasks.pug — сторінка списку справ. Успадковує базовий макет layout.pug.
+extends layout.pug
+
+block title
+  = title
+
+block content
+  header
+    h1= title
+    p Усього задач: #[span#total #{tasks.length}] · виконано: #[span#done #{done}]
+
+  //- Форма додавання задачі. Надсилається не браузером, а через Fetch API.
+  form.add#add-form
+    input#title(type="text", name="title", placeholder="Що потрібно зробити?", autocomplete="off")
+    button(type="submit") Додати
+
+  //- Цикл each проходить по масиву, переданому з server.js
+  ul#list
+    each task in tasks
+      li(data-id=task.id)
+        span.id ##{task.id}
+        //- Умова if: виконані задачі показуємо закресленими
+        if task.completed
+          span.title.done= task.title
+          span.badge.badge-done Виконано
+        else
+          span.title= task.title
+          span.badge.badge-todo В роботі
+        button.act(data-action="toggle") Статус
+        button.act(data-action="delete") Видалити
+    else
+      li Список порожній — задач немає.
+
+  footer
+    | Дані оновлюються через API: GET, POST /api/tasks, PUT, DELETE /api/tasks/:id
